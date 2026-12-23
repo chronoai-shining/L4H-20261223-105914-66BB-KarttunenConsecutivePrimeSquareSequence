@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Square numbers",
+      "id": "positive",
+      "lean_fragment": "0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "other than prime powers",
+      "id": "distinct",
+      "lean_fragment": "2 ≤ n.primeFactors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct prime factors",
+      "id": "support",
+      "lean_fragment": "∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are consecutive primes",
+      "id": "block",
+      "lean_fragment": "r.Prime → p < r → r < q → r ∈ n.primeFactors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Square numbers",
+      "id": "square",
+      "lean_fragment": "∃ m : ℕ, n = m ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = A066312(n)^2",
+      "id": "map",
+      "lean_fragment": "karttunenBlock m ↔ karttunenSquare (m ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = A066312(n)^2",
+      "id": "rank",
+      "lean_fragment": "karttunenRank karttunenBlock m = karttunenRank karttunenSquare (m ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Terms of A066312 squared.",
+      "id": "order",
+      "lean_fragment": "((Finset.range (n + 1)).filter P).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Intersection of A000290 and A066312.",
+      "id": "inter",
+      "lean_fragment": "(∃ m : ℕ, n = m ^ 2) ∧ karttunenBlock n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A166329",
+      "id": "adjacent",
+      "lean_fragment": "p.Prime ∧ q.Prime ∧ p < q ∧ ∀ r : ℕ, p < r → r < q → ¬r.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A166329",
+      "id": "simple",
+      "lean_fragment": "karttunenSquare ((p * q) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A401377",
+      "id": "arbitrary",
+      "lean_fragment": "karttunenAdjacent p q → n.primeFactors = {p,q} → karttunenSquare n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9a54e4659d13643ebfbffd1853e13462351a9c2b",
+  "reading": {
+    "en": {
+      "contribution": "The identities describe the entire sequence in order and distinguish two subsequences with different exponent restrictions.",
+      "credit": "Antti Karttunen states the identity, intersection and both subsequence relations in A401378. The sequence of roots is Leroy Quet’s A066312. Vladimir Joseph Stephan Orlovsky contributed A166329 and Karttunen contributed A401377.",
+      "motivation": "Does squaring each entry preserve its position among the allowed squares?",
+      "statement": "Let $B$ consist of the positive integers with at least two distinct prime factors such that every prime strictly between any two of those factors also divides the integer. Let $S$ consist of the perfect squares in $B$. List $B$ and $S$ in increasing order, starting at index $1$, as $b(n)$ and $a(n)$ respectively.\n\nThen $a(n)=b(n)^2$ for every $n\\ge 1$. The sequence $a$ lists the intersection of the perfect squares with $B$.\n\nBoth the squares of products of two consecutive primes and the squares whose distinct prime factors are exactly two consecutive primes form subsequences of $a$. The latter may have larger even exponents.",
+      "title": "Squaring the integers with a consecutive block of distinct prime factors"
+    },
+    "zh": {
+      "contribution": "这些关系刻画了数列的完整顺序，也区分了两种指数限制不同的子列。",
+      "credit": "Antti Karttunen 在 A401378 中列出了平方公式、交集和两条子列关系。平方根数列 A066312 来自 Leroy Quet。A166329 来自 Vladimir Joseph Stephan Orlovsky，A401377 来自 Karttunen。",
+      "motivation": "把各项平方以后，它在所有合格平方数中的位置是否保持不变？",
+      "statement": "设 $B$ 为满足下述条件的正整数所成的集合。每个数至少有两个不同的素因子，且介于任意两个素因子之间的每个素数也都整除它。记 $S$ 为 $B$ 中所有完全平方数所成的集合。将 $B$ 和 $S$ 分别从小到大排列，下标从 $1$ 开始，记作 $b(n)$ 和 $a(n)$。\n\n则对每个 $n\\ge 1$ 都有 $a(n)=b(n)^2$。数列 $a$ 恰好列出完全平方数集合与 $B$ 的交集。\n\n以下两列都是 $a$ 的子列。第一列由两个相邻素数的乘积的平方组成，第二列由恰有两个不同素因子且二者相邻的所有平方数组成。第二列允许更大的偶指数。",
+      "title": "素因子连续的正整数逐项平方后得到哪个数列？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-105914-66BB-KarttunenConsecutivePrimeSquareSequence",
+  "review_scope": {
+    "boundary_cases": "Rank counts members up to and including the given integer. Each square has a unique positive square root. The two membership equivalences and rank equality express the termwise formula. The subsequences are strictly increasing lists of distinct values, so inclusion in S suffices.",
+    "correspondence": {
+      "conclusion": "Squaring preserves rank, the intersection gives exactly the sequence and both indicated families occur.",
+      "correspondence": "The finite set of prime factors discards multiplicities. The three nested quantifiers require every intervening prime. The square predicate asks for a natural square root. Positivity excludes zero and the cardinality bound excludes one and prime powers. Rank counts members up to and including the given integer. Each square has a unique positive square root. The two membership equivalences and rank equality express the termwise formula. The subsequences are strictly increasing lists of distinct values, so inclusion in S suffices.",
+      "definitions": "Use positive integers. There must be at least two distinct prime divisors, with no prime missing between the least and the greatest. Multiplicities are unrestricted except that a square has even exponents.",
+      "hypotheses": "All positive integers and, for the last two inclusions, all adjacent prime pairs.",
+      "reviewer": "site-review-s7r_CfsAAwixJaISioOzH1wUycZnUr9VIzQhlMWnoLk",
+      "scope": "Rank counts members up to and including the given integer. Each square has a unique positive square root. The two membership equivalences and rank equality express the termwise formula. The subsequences are strictly increasing lists of distinct values, so inclusion in S suffices.",
+      "source_statement": "Let $B$ consist of the positive integers with at least two distinct prime factors such that every prime strictly between any two of those factors also divides the integer. Let $S$ consist of the perfect squares in $B$. List $B$ and $S$ in increasing order, starting at index $1$, as $b(n)$ and $a(n)$ respectively.\n\nThen $a(n)=b(n)^2$ for every $n\\ge 1$. The sequence $a$ lists the intersection of the perfect squares with $B$.\n\nBoth the squares of products of two consecutive primes and the squares whose distinct prime factors are exactly two consecutive primes form subsequences of $a$. The latter may have larger even exponents."
+    },
+    "dependencies": "Natural numbers, finite sets of prime divisors, order, finite sums, coprimality, finite ranks and table indexing.",
+    "domains": "Use positive integers. There must be at least two distinct prime divisors, with no prime missing between the least and the greatest. Multiplicities are unrestricted except that a square has even exponents.",
+    "nonvacuity": "Thirty six and one hundred and forty four have prime factors two and three. Nine hundred has prime factors two, three and five. Four hundred omits three between two and five and is excluded.",
+    "preparer": "site-publication-9a54e4659d13643ebfbffd1853e13462351a9c2b",
+    "reviewer": "site-review-s7r_CfsAAwixJaISioOzH1wUycZnUr9VIzQhlMWnoLk",
+    "source_sha256": "f3b975d3bfb4fbe896ecfa82d1e6ca36791ad93eaa142b28a6a4cb566cbe49d3",
+    "target_digest": "c195b3d91b3c5945020a98327eff68d9d2c14165cc2ea2e4efb2b540390fe5c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "OEIS A401378, revision eleven, lines five, eight, thirteen to fifteen. Squaring, intersection and subsequences.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen states the identity, intersection and both subsequence relations in A401378. The sequence of roots is Leroy Quet’s A066312. Vladimir Joseph Stephan Orlovsky contributed A166329 and Karttunen contributed A401377.",
+    "revision": "9a54e4659d13643ebfbffd1853e13462351a9c2b",
+    "sha256": "f3b975d3bfb4fbe896ecfa82d1e6ca36791ad93eaa142b28a6a4cb566cbe49d3"
+  },
+  "source_digest": "f3b975d3bfb4fbe896ecfa82d1e6ca36791ad93eaa142b28a6a4cb566cbe49d3",
+  "sources": {
+    "README.md": {
+      "sha256": "f3b975d3bfb4fbe896ecfa82d1e6ca36791ad93eaa142b28a6a4cb566cbe49d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.PrimeFin\nimport Mathlib.NumberTheory.Divisors\n\ndef karttunenBlock (n : ℕ) : Prop :=\n  0 < n ∧ 2 ≤ n.primeFactors.card ∧\n    ∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors, ∀ r : ℕ,\n      r.Prime → p < r → r < q → r ∈ n.primeFactors\n\ndef karttunenSquare (n : ℕ) : Prop :=\n  karttunenBlock n ∧ ∃ m : ℕ, n = m ^ 2\n\nnoncomputable def karttunenRank (P : ℕ → Prop) (n : ℕ) : ℕ := by\n  classical\n  exact ((Finset.range (n + 1)).filter P).card\n\ndef karttunenAdjacent (p q : ℕ) : Prop :=\n  p.Prime ∧ q.Prime ∧ p < q ∧ ∀ r : ℕ, p < r → r < q → ¬r.Prime\n\ndef wishpool_target_prop : Prop :=\n  (∀ m : ℕ, karttunenBlock m ↔ karttunenSquare (m ^ 2)) ∧\n  (∀ m : ℕ, karttunenBlock m →\n    karttunenRank karttunenBlock m = karttunenRank karttunenSquare (m ^ 2)) ∧\n  (∀ n : ℕ, karttunenSquare n ↔\n    (∃ m : ℕ, n = m ^ 2) ∧ karttunenBlock n) ∧\n  (∀ p q : ℕ, karttunenAdjacent p q → karttunenSquare ((p * q) ^ 2)) ∧\n  (∀ n : ℕ, 0 < n → (∃ m : ℕ, n = m ^ 2) →\n    ∀ p q : ℕ, karttunenAdjacent p q → n.primeFactors = {p,q} → karttunenSquare n)\n",
+    "state": "preparing",
+    "target_digest": "c195b3d91b3c5945020a98327eff68d9d2c14165cc2ea2e4efb2b540390fe5c9"
+  },
+  "target_id": "proposition"
+}
