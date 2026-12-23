@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "c195b3d91b3c5945020a98327eff68d9d2c14165cc2ea2e4efb2b540390fe5c9",
-      "source": {
-        "revision": "9a54e4659d13643ebfbffd1853e13462351a9c2b",
-        "path": "README.md",
-        "sha256": "f3b975d3bfb4fbe896ecfa82d1e6ca36791ad93eaa142b28a6a4cb566cbe49d3",
-        "authors": [
-          "Antti Karttunen"
-        ],
-        "locator": "OEIS A401378, revision eleven, lines five, eight, thirteen to fifteen. Squaring, intersection and subsequences.",
-        "prior_credit": "Antti Karttunen states the identity, intersection and both subsequence relations in A401378. The sequence of roots is Leroy Quet’s A066312. Vladimir Joseph Stephan Orlovsky contributed A166329 and Karttunen contributed A401377."
-      },
       "reading": {
         "en": {
           "statement": "Let $B$ consist of the positive integers with at least two distinct prime factors such that every prime strictly between any two of those factors also divides the integer. Let $S$ consist of the perfect squares in $B$. List $B$ and $S$ in increasing order, starting at index $1$, as $b(n)$ and $a(n)$ respectively.\n\nThen $a(n)=b(n)^2$ for every $n\\ge 1$. The sequence $a$ lists the intersection of the perfect squares with $B$.\n\nBoth the squares of products of two consecutive primes and the squares whose distinct prime factors are exactly two consecutive primes form subsequences of $a$. The latter may have larger even exponents.",
@@ -35,7 +23,43 @@
           "title": "素因子连续的正整数逐项平方后得到哪个数列？",
           "value": "这些关系刻画了数列的完整顺序，也区分了两种指数限制不同的子列。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Rank counts members up to and including the given integer. Each square has a unique positive square root. The two membership equivalences and rank equality express the termwise formula. The subsequences are strictly increasing lists of distinct values, so inclusion in S suffices.",
+        "correspondence": {
+          "conclusion": "Squaring preserves rank, the intersection gives exactly the sequence and both indicated families occur.",
+          "correspondence": "The finite set of prime factors discards multiplicities. The three nested quantifiers require every intervening prime. The square predicate asks for a natural square root. Positivity excludes zero and the cardinality bound excludes one and prime powers. Rank counts members up to and including the given integer. Each square has a unique positive square root. The two membership equivalences and rank equality express the termwise formula. The subsequences are strictly increasing lists of distinct values, so inclusion in S suffices.",
+          "definitions": "Use positive integers. There must be at least two distinct prime divisors, with no prime missing between the least and the greatest. Multiplicities are unrestricted except that a square has even exponents.",
+          "hypotheses": "All positive integers and, for the last two inclusions, all adjacent prime pairs.",
+          "reviewer": "site-review-s7r_CfsAAwixJaISioOzH1wUycZnUr9VIzQhlMWnoLk",
+          "scope": "Rank counts members up to and including the given integer. Each square has a unique positive square root. The two membership equivalences and rank equality express the termwise formula. The subsequences are strictly increasing lists of distinct values, so inclusion in S suffices.",
+          "source_statement": "Let $B$ consist of the positive integers with at least two distinct prime factors such that every prime strictly between any two of those factors also divides the integer. Let $S$ consist of the perfect squares in $B$. List $B$ and $S$ in increasing order, starting at index $1$, as $b(n)$ and $a(n)$ respectively.\n\nThen $a(n)=b(n)^2$ for every $n\\ge 1$. The sequence $a$ lists the intersection of the perfect squares with $B$.\n\nBoth the squares of products of two consecutive primes and the squares whose distinct prime factors are exactly two consecutive primes form subsequences of $a$. The latter may have larger even exponents."
+        },
+        "dependencies": "Natural numbers, finite sets of prime divisors, order, finite sums, coprimality, finite ranks and table indexing.",
+        "domains": "Use positive integers. There must be at least two distinct prime divisors, with no prime missing between the least and the greatest. Multiplicities are unrestricted except that a square has even exponents.",
+        "evidence": {
+          "audit_sha256": "e2db14adfc88fd66de4009846b51298d49fc5a81dc4ed743b3be7da31c5bf48a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2109c31e31b797018854d7e18a6838bdd930f466d3817f5d362f3facb22f618"
+        },
+        "nonvacuity": "Thirty six and one hundred and forty four have prime factors two and three. Nine hundred has prime factors two, three and five. Four hundred omits three between two and five and is excluded.",
+        "preparer": "site-publication-9a54e4659d13643ebfbffd1853e13462351a9c2b",
+        "reviewer": "site-review-s7r_CfsAAwixJaISioOzH1wUycZnUr9VIzQhlMWnoLk",
+        "source_sha256": "f3b975d3bfb4fbe896ecfa82d1e6ca36791ad93eaa142b28a6a4cb566cbe49d3",
+        "target_digest": "c195b3d91b3c5945020a98327eff68d9d2c14165cc2ea2e4efb2b540390fe5c9"
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "OEIS A401378, revision eleven, lines five, eight, thirteen to fifteen. Squaring, intersection and subsequences.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen states the identity, intersection and both subsequence relations in A401378. The sequence of roots is Leroy Quet’s A066312. Vladimir Joseph Stephan Orlovsky contributed A166329 and Karttunen contributed A401377.",
+        "revision": "9a54e4659d13643ebfbffd1853e13462351a9c2b",
+        "sha256": "f3b975d3bfb4fbe896ecfa82d1e6ca36791ad93eaa142b28a6a4cb566cbe49d3"
+      },
+      "state": "ready",
+      "target_digest": "c195b3d91b3c5945020a98327eff68d9d2c14165cc2ea2e4efb2b540390fe5c9"
     }
   }
 }
